@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { teamMembers } from "@/lib/team";
+import Image from "next/image";
 import { Target, Eye, Users, ShieldCheck, ExternalLink } from "lucide-react";
 
 export default function TentangPage() {
@@ -12,7 +13,7 @@ export default function TentangPage() {
       <Section variant="muted" className="py-12 sm:py-16">
         <Container className="text-center">
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-primary mb-4">
-            Tentang Tetra Law Office
+            Tentang Yulin Law Office
           </h1>
           <p className="text-neutral-600 max-w-2xl mx-auto">
             Membangun fondasi hukum yang kuat melalui integritas, keahlian, dan
@@ -30,7 +31,7 @@ export default function TentangPage() {
                 Sejarah & Pendekatan Kami
               </h2>
               <p className="text-neutral-600 leading-relaxed mb-4">
-                Didirikan pada tahun 2010, Tetra Law Office lahir dari kebutuhan
+                Didirikan pada tahun 2026, Yulin Law Office lahir dari kebutuhan
                 akan pendampingan hukum yang tidak hanya teknis, tetapi juga
                 strategis. Kami percaya bahwa hukum adalah alat untuk memajukan
                 bisnis, bukan sekadar penghalang.
@@ -43,7 +44,7 @@ export default function TentangPage() {
             </div>
             <div className="bg-neutral-50 p-6 rounded-xl border border-neutral-200 space-y-5">
               <div className="flex items-start gap-3">
-                <Target className="h-5 w-5 text-primary-accent mt-1 flex-shrink-0" />
+                <Target className="h-5 w-5 text-primary-accent mt-1 shrink-0" />
                 <div>
                   <h3 className="font-semibold text-primary">Misi</h3>
                   <p className="text-sm text-neutral-600">
@@ -53,7 +54,7 @@ export default function TentangPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Eye className="h-5 w-5 text-primary-accent mt-1 flex-shrink-0" />
+                <Eye className="h-5 w-5 text-primary-accent mt-1 shrink-0" />
                 <div>
                   <h3 className="font-semibold text-primary">Visi</h3>
                   <p className="text-sm text-neutral-600">
@@ -63,7 +64,7 @@ export default function TentangPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Users className="h-5 w-5 text-primary-accent mt-1 flex-shrink-0" />
+                <Users className="h-5 w-5 text-primary-accent mt-1 shrink-0" />
                 <div>
                   <h3 className="font-semibold text-primary">Nilai Inti</h3>
                   <p className="text-sm text-neutral-600">
@@ -95,8 +96,15 @@ export default function TentangPage() {
                 className="bg-white rounded-xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-all duration-200"
               >
                 {/* Placeholder Foto (Ganti dengan next/image saat foto asli siap) */}
-                <div className="aspect-square bg-neutral-200 flex items-center justify-center text-primary text-4xl font-serif font-bold">
-                  {member.initials}
+                <div className="aspect-square relative">
+                  <Image
+                    src={`/team/${member.initials.toLowerCase()}.jpg`} // Contoh: /team/af.jpg
+                    alt={member.name}
+                    fill
+                    className="object-cover rounded-t-xl"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold text-primary text-lg leading-tight">

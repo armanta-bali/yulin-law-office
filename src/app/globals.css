@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
+/* 1. DESIGN TOKENS (Hanya untuk warna, font, spacing) */
 @theme {
-  /* Warna Brand */
   --color-primary: #0f172a;
   --color-primary-light: #1e293b;
-  --color-primary-accent: #b48c35;
-
-  /* Neutral Scale */
+  --color-accent: #d4af37;
+  --color-accent-light: #f4d03f;
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
   --color-neutral-200: #e2e8f0;
@@ -17,12 +16,103 @@
   --color-neutral-700: #334155;
   --color-neutral-800: #1e293b;
   --color-neutral-900: #0f172a;
-
-  /* Font Mapping */
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
 }
 
-html {
-  scroll-behavior: smooth;
+/* 2. BASE STYLES */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 3. CUSTOM UTILITIES (Wajib pakai @layer agar tidak di-purge) */
+@layer utilities {
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  }
+  .bg-gradient-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #b4941f 100%);
+  }
+  .bg-gradient-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.95) 0%,
+      rgba(30, 41, 59, 0.85) 100%
+    );
+  }
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #d4af37, #f4d03f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .btn-gradient-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #b4941f 100%);
+    transition: all 0.3s ease;
+  }
+  .btn-gradient-gold:hover {
+    background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+  }
+  .card-hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+/* 4. KEYFRAMES (Global) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Global Focus Style (WCAG AA) */
+*:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hilangkan outline saat klik mouse (hanya keyboard) */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -9,7 +9,7 @@ export default function Footer() {
         {/* Kolom 1: Brand */}
         <div>
           <h3 className="text-xl font-serif font-bold text-white mb-4">
-            Tetra Law Office
+            Yulin Law Office
           </h3>
           <p className="text-sm leading-relaxed">
             Mitra hukum terpercaya yang mengutamakan integritas, keahlian, dan
@@ -45,16 +45,16 @@ export default function Footer() {
           <h4 className="text-lg font-semibold text-white mb-4">Kontak</h4>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 text-primary-accent flex-shrink-0" />
+              <MapPin className="mt-0.5 h-4 w-4 text-primary-accent shrink-0" />
               <span>Jl. Jend. Sudirman Kav. 88, Jakarta Selatan 12190</span>
             </li>
             <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-primary-accent flex-shrink-0" />
+              <Phone className="h-4 w-4 text-primary-accent shrink-0" />
               <span>+62 21 5555 8888</span>
             </li>
             <li className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-primary-accent flex-shrink-0" />
-              <span>info@tetralaw.id</span>
+              <Mail className="h-4 w-4 text-primary-accent shrink-0" />
+              <span>info@yulinlaw.id</span>
             </li>
           </ul>
         </div>
@@ -68,7 +68,7 @@ export default function Footer() {
           kasus spesifik Anda.
         </p>
         <p>
-          &copy; {new Date().getFullYear()} Tetra Law Office. Hak cipta
+          &copy; {new Date().getFullYear()} Yulin Law Office. Hak cipta
           dilindungi undang-undang.
         </p>
       </div>

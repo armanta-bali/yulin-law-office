@@ -25,7 +25,7 @@ export default function Header() {
               T
             </div>
             <span className="text-xl font-serif font-semibold text-primary">
-              Tetra Law
+              Yulin Law Office
             </span>
           </Link>
 
