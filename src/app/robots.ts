@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/admin/"],
     },
-    sitemap: "https://tetralaw.id/sitemap.xml", // 🔁 Ganti saat deploy
+    sitemap: "https://yulinlawoffice.com/sitemap.xml", // 🔁 Ganti saat deploy
   };
 }

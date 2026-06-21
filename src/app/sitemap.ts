@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://tetralaw.id"; // 🔁 Ganti saat deploy
+  const baseUrl = "https://yulinlawoffice.com"; // 🔁 Ganti saat deploy
   const now = new Date();
 
   return [
