@@ -108,6 +108,7 @@ export default function RootLayout({
     <html
       lang="id"
       className={`${inter.variable} ${playfair.variable}`}
+      data-scroll-behavior="smooth"
     >
       {/* ❌ HAPUS <head> manual - biarkan Next.js handle sendiri */}
       <body className="flex flex-col min-h-screen font-sans text-neutral-700 antialiased bg-white">
