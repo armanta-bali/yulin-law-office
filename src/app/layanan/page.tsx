@@ -196,7 +196,7 @@ export default function LayananPage() {
             {[
               {
                 q: "Berapa biaya konsultasi awal?",
-                a: "Konsultasi awal selama 30 menit sepenuhnya GRATIS. Kami akan mendengarkan masalah Anda dan memberikan gambaran solusi yang mungkin."
+                a: "Konsultasi awal selama 30 menit sepenuhnya GRATIS. Kami akan mendengarkan masalah Anda dan memberikan gambaran solusi yang tepat untuk di ambil."
               },
               {
                 q: "Apakah saya harus datang ke kantor untuk konsultasi?",

@@ -206,7 +206,7 @@ export default function KontakPage() {
               {[
                 {
                   q: "Apakah konsultasi awal benar-benar gratis?",
-                  a: "Ya, konsultasi awal selama 30 menit sepenuhnya gratis. Kami akan mendengarkan masalah Anda dan memberikan gambaran awal solusi yang mungkin."
+                  a: "Ya, konsultasi awal selama 30 menit sepenuhnya gratis. Kami akan mendengarkan masalah Anda dan memberikan gambaran awal solusi yang harus diambil."
                 },
                 {
                   q: "Berapa biaya jasa hukum untuk kasus saya?",
