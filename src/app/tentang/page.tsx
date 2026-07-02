@@ -15,7 +15,7 @@ export default function TentangPage() {
         
         <Container className="relative z-10 text-center">
           <h1 className="font-serif text-4xl sm:text-5xl font-bold mb-4">
-            Tentang <span className="gradient-text-gold">Kami</span>
+            Tentang <span className="gradient-text-gold">Yulin Law Office</span>
           </h1>
           <p className="text-lg text-neutral-300 max-w-2xl mx-auto">
             Membangun fondasi hukum yang kuat melalui integritas, keahlian, dan 

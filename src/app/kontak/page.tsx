@@ -67,7 +67,7 @@ export default function KontakPage() {
 
             {/* Email Card */}
             <a 
-              href="mailto:info.yulinlawoffice@gmail.com" 
+              href="mailto:yulinlawoffice@gmail.com" 
               className="group bg-white p-6 rounded-xl border border-neutral-200 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div className="h-12 w-12 rounded-lg bg-accent flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform">
@@ -75,7 +75,7 @@ export default function KontakPage() {
               </div>
               <h3 className="font-serif font-bold text-primary mb-2">Email Resmi</h3>
               <p className="text-sm text-neutral-600 mb-3">Untuk dokumen dan inquiry formal</p>
-              <p className="text-accent font-semibold text-sm">info.yulinlawoffice@gmail.com →</p>
+              <p className="text-accent font-semibold text-sm">yulinlawoffice@gmail.com →</p>
             </a>
           </div>
         </Container>

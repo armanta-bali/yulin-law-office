@@ -1,9 +1,9 @@
 // src/app/page.tsx
-"use client"; 
+"use client";
 
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { useInView } from "@/hooks/useInView"; 
+import { useInView } from "@/hooks/useInView";
 import {
   Scale,
   Building2,
@@ -57,38 +57,75 @@ export default function HomePage() {
 
   // Data Alur Kerja
   const steps = [
-    { num: "01", title: "Konsultasi & Asesmen", desc: "Diskusi mendalam untuk memetakan fakta, risiko, & tujuan hukum Anda." },
-    { num: "02", title: "Riset & Strategi", desc: "Analisis yurisprudensi, due diligence, & penyusunan opsi hukum terbaik." },
-    { num: "03", title: "Eksekusi Hukum", desc: "Implementasi dokumen, negosiasi, atau representasi di forum hukum." },
-    { num: "04", title: "Monitoring & Evaluasi", desc: "Update progres berkala, penyesuaian strategi, & dokumentasi lengkap." },
+    {
+      num: "01",
+      title: "Konsultasi & Asesmen",
+      desc: "Diskusi mendalam untuk memetakan fakta, risiko, & tujuan hukum Anda.",
+    },
+    {
+      num: "02",
+      title: "Riset & Strategi",
+      desc: "Analisis yurisprudensi, due diligence, & penyusunan opsi hukum terbaik.",
+    },
+    {
+      num: "03",
+      title: "Eksekusi Hukum",
+      desc: "Implementasi dokumen, negosiasi, atau representasi di forum hukum.",
+    },
+    {
+      num: "04",
+      title: "Monitoring & Evaluasi",
+      desc: "Update progres berkala, penyesuaian strategi, & dokumentasi lengkap.",
+    },
   ];
 
   return (
     <main>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-hero">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-accent/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
+      <section className="bg-gradient-hero relative flex min-h-[90vh] items-center justify-center overflow-hidden">
+        <div className="bg-accent/20 animate-float absolute top-20 left-10 h-32 w-32 rounded-full blur-3xl" />
+        <div
+          className="bg-accent/10 animate-float absolute right-10 bottom-20 h-40 w-40 rounded-full blur-3xl"
+          style={{ animationDelay: "1s" }}
+        />
 
-        <Container className="relative z-10 text-center py-16">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 animate-fade-in-up">
+        <Container className="relative z-10 py-16 text-center">
+          <h1 className="animate-fade-in-up mb-4 font-serif text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
             Yulin Law Office
-            <span className="block gradient-text-gold text-2xl sm:text-3xl mt-3">
+            <span className="gradient-text-gold mt-3 inline-block text-4xl font-bold sm:text-5xl lg:text-6xl">
+              & Partner
+            </span>
+            <span className="gradient-text-gold mt-3 block text-2xl sm:text-3xl">
               Advocat & Legal Konsultan
             </span>
           </h1>
-          <p className="text-lg sm:text-xl text-neutral-300 max-w-2xl mx-auto mb-8 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            Mitra hukum strategis yang mengutamakan pendekatan proaktif, transparan, 
-            dan berorientasi pada penyelesaian nyata. Kami melindungi aset dan kepentingan bisnis Anda dengan integritas tinggi.
+          <p
+            className="animate-fade-in-up mx-auto mb-8 max-w-2xl text-lg text-neutral-300 sm:text-xl"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Mitra hukum strategis yang mengutamakan pendekatan proaktif,
+            transparan, dan berorientasi pada penyelesaian nyata. Kami
+            melindungi aset dan kepentingan bisnis Anda dengan integritas
+            tinggi.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+          <div
+            className="animate-fade-in-up flex flex-col justify-center gap-4 sm:flex-row"
+            style={{ animationDelay: "0.4s" }}
+          >
             <Link href="/kontak">
-              <Button size="lg" className="btn-gradient-gold text-white px-8 shadow-lg shadow-accent/20">
+              <Button
+                size="lg"
+                className="btn-gradient-gold shadow-accent/20 px-8 text-white shadow-lg"
+              >
                 Konsultasi Gratis
               </Button>
             </Link>
             <Link href="/layanan">
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 px-8">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/30 px-8 text-white hover:bg-white/10"
+              >
                 Pelajari Layanan
               </Button>
             </Link>
@@ -97,14 +134,14 @@ export default function HomePage() {
       </section>
 
       {/* 2. STATISTIK SECTION (BARU! - Untuk membangun kepercayaan instan) */}
-      <section 
+      <section
         ref={statsRef}
-        className={`py-12 bg-primary text-white transition-all duration-700 ease-out ${
-          statsInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        className={`bg-primary py-12 text-white transition-all duration-700 ease-out ${
+          statsInView ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         }`}
       >
         <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
             {[
               { value: "4+", label: "Tahun Pengalaman" },
               { value: "20+", label: "Kasus Ditangani" },
@@ -112,8 +149,12 @@ export default function HomePage() {
               { value: "10+", label: "Klien Korporat" },
             ].map((stat, i) => (
               <div key={i} className="space-y-1">
-                <p className="text-3xl md:text-4xl font-bold gradient-text-gold font-serif">{stat.value}</p>
-                <p className="text-sm text-neutral-300 uppercase tracking-wider">{stat.label}</p>
+                <p className="gradient-text-gold font-serif text-3xl font-bold md:text-4xl">
+                  {stat.value}
+                </p>
+                <p className="text-sm tracking-wider text-neutral-300 uppercase">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
@@ -123,37 +164,48 @@ export default function HomePage() {
       {/* 3. TRUST / FOUNDER SECTION */}
       <section
         ref={trustRef}
-        className={`py-12 bg-neutral-50 border-y border-neutral-200 transition-all duration-700 ease-out ${
-          trustInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        className={`border-y border-neutral-200 bg-neutral-50 py-12 transition-all duration-700 ease-out ${
+          trustInView ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         }`}
       >
         <Container>
-          <div className="flex flex-col md:flex-row items-center gap-6 mb-10 p-6 bg-white rounded-xl border border-neutral-200 shadow-sm">
-            <div className="h-20 w-20 rounded-full overflow-hidden border-2 border-accent shrink-0 shadow-lg">
-  <img 
-    src="/foto-yulin.png" 
-    alt="Komang Yuliantari, S.H. - Founder Yulin Law Office" 
-    className="h-full w-full object-cover"
-  />
-</div>
+          <div className="mb-10 flex flex-col items-center gap-6 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm md:flex-row">
+            <div className="border-accent h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 shadow-lg">
+              <img
+                src="/foto-yulin.png"
+                alt="Komang Yuliantari, S.H. - Founder Yulin Law Office"
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div className="text-center md:text-left">
-              <p className="text-lg italic text-neutral-700 mb-2">
-                &ldquo;Hukum bukan penghalang bisnis, melainkan fondasi pertumbuhan yang aman. Kami hadir untuk menerjemahkan regulasi menjadi strategi yang melindungi hak Anda.&rdquo;
+              <p className="mb-2 text-lg text-neutral-700 italic">
+                &ldquo;Hukum bukan penghalang bisnis, melainkan fondasi
+                pertumbuhan yang aman. Kami hadir untuk menerjemahkan regulasi
+                menjadi strategi yang melindungi hak Anda.&rdquo;
               </p>
-              <p className="font-semibold text-primary">Komang Yuliantari, S.H.</p>
-              <p className="text-sm text-neutral-500">Founder & Managing Partner • Anggota PERADI</p>
+              <p className="text-primary font-semibold">
+                Komang Yuliantari, S.H.
+              </p>
+              <p className="text-sm text-neutral-500">
+                Founder & Managing Partner • Anggota PERADI
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3">
             {[
               { icon: ShieldCheck, label: "Terdaftar di PERADI & Kemenkumham" },
               { icon: Award, label: "ISO 27001 Certified (Keamanan Data)" },
               { icon: Users, label: "Dipercaya 50+ Korporasi & UMKM" },
             ].map((b, i) => (
-              <div key={i} className="flex items-center justify-center gap-2 p-4 bg-white rounded-lg border border-neutral-200 hover:shadow-md transition">
-                <b.icon className="h-5 w-5 text-accent" />
-                <span className="text-sm font-medium text-neutral-700">{b.label}</span>
+              <div
+                key={i}
+                className="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white p-4 transition hover:shadow-md"
+              >
+                <b.icon className="text-accent h-5 w-5" />
+                <span className="text-sm font-medium text-neutral-700">
+                  {b.label}
+                </span>
               </div>
             ))}
           </div>
@@ -163,30 +215,38 @@ export default function HomePage() {
       {/* 4. PRACTICE AREAS (Dengan ICON EMAS ELEGAN) */}
       <section
         ref={servicesRef}
-        className={`py-16 bg-white transition-all duration-700 ease-out delay-100 ${
-          servicesInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        className={`bg-white py-16 transition-all delay-100 duration-700 ease-out ${
+          servicesInView
+            ? "translate-y-0 opacity-100"
+            : "translate-y-12 opacity-0"
         }`}
       >
         <Container>
-          <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl font-bold text-primary mb-3">
+          <div className="mb-10 text-center">
+            <h2 className="text-primary mb-3 font-serif text-3xl font-bold">
               Bidang Praktik Kami
             </h2>
-            <p className="text-neutral-600 max-w-2xl mx-auto">
-              Solusi hukum strategis yang disesuaikan dengan kompleksitas masalah nyata yang Anda hadapi.
+            <p className="mx-auto max-w-2xl text-neutral-600">
+              Solusi hukum strategis yang disesuaikan dengan kompleksitas
+              masalah nyata yang Anda hadapi.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
-              <div key={s.title} className="group card-hover-lift p-6 bg-white rounded-xl border border-neutral-200 shadow-sm flex flex-col">
+              <div
+                key={s.title}
+                className="group card-hover-lift flex flex-col rounded-xl border border-neutral-200 bg-white p-6 shadow-sm"
+              >
                 {/* UBAHAN BESAR: Ikon Emas Elegan (Outline) */}
-                <div className="h-10 w-10 rounded-xl border-2 border-accent flex items-center justify-center text-accent mb-4 bg-accent/5 transition-all duration-300">
+                <div className="border-accent text-accent bg-accent/5 mb-4 flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all duration-300">
                   <s.icon size={28} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-lg font-semibold text-primary mb-2">{s.title}</h3>
-                <p className="text-sm text-neutral-600 mb-4 flex-1">{s.desc}</p>
-                <div className="flex items-center text-accent font-medium text-sm">
+                <h3 className="text-primary mb-2 text-lg font-semibold">
+                  {s.title}
+                </h3>
+                <p className="mb-4 flex-1 text-sm text-neutral-600">{s.desc}</p>
+                <div className="text-accent flex items-center text-sm font-medium">
                   <CheckCircle2 size={16} className="mr-1.5" />
                   {s.outcome}
                 </div>
@@ -199,25 +259,35 @@ export default function HomePage() {
       {/* 5. HOW WE WORK */}
       <section
         ref={stepsRef}
-        className={`py-16 bg-neutral-50 transition-all duration-700 ease-out delay-200 ${
-          stepsInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        className={`bg-neutral-50 py-16 transition-all delay-200 duration-700 ease-out ${
+          stepsInView ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         }`}
       >
         <Container>
-          <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl font-bold text-primary mb-3">Alur Kerja Transparan</h2>
-            <p className="text-neutral-600 max-w-xl mx-auto">
-              Pendekatan terstruktur agar Anda selalu tahu progres & biaya hukum di setiap tahap.
+          <div className="mb-10 text-center">
+            <h2 className="text-primary mb-3 font-serif text-3xl font-bold">
+              Alur Kerja Transparan
+            </h2>
+            <p className="mx-auto max-w-xl text-neutral-600">
+              Pendekatan terstruktur agar Anda selalu tahu progres & biaya hukum
+              di setiap tahap.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
-              <div key={step.num} className="relative bg-white p-6 rounded-xl border border-neutral-200 shadow-sm hover:-translate-y-1 transition-transform">
-                <div className="absolute -top-3 -left-3 h-8 w-8 bg-gradient-gold text-white flex items-center justify-center font-bold text-sm rounded-full shadow-md">
+              <div
+                key={step.num}
+                className="relative rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition-transform hover:-translate-y-1"
+              >
+                <div className="bg-gradient-gold absolute -top-3 -left-3 flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white shadow-md">
                   {step.num}
                 </div>
-                <h4 className="font-semibold text-primary mb-2 mt-1">{step.title}</h4>
-                <p className="text-sm text-neutral-600 leading-relaxed">{step.desc}</p>
+                <h4 className="text-primary mt-1 mb-2 font-semibold">
+                  {step.title}
+                </h4>
+                <p className="text-sm leading-relaxed text-neutral-600">
+                  {step.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -227,28 +297,42 @@ export default function HomePage() {
       {/* 6. FINAL CTA */}
       <section
         ref={ctaRef}
-        className={`py-16 bg-gradient-overlay text-white transition-all duration-700 ease-out ${
-          ctaInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        className={`bg-gradient-overlay py-16 text-white transition-all duration-700 ease-out ${
+          ctaInView ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         }`}
       >
         <Container className="text-center">
-          <h2 className="font-serif text-3xl font-bold mb-3">Siap Lindungi Hak & Bisnis Anda?</h2>
-          <p className="text-neutral-300 max-w-xl mx-auto mb-8">
+          <h2 className="mb-3 font-serif text-3xl font-bold">
+            Siap Lindungi Hak & Bisnis Anda?
+          </h2>
+          <p className="mx-auto mb-8 max-w-xl text-neutral-300">
             Konsultasi awal gratis. Pilih saluran yang paling nyaman untuk Anda:
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <a href="https://wa.me/6285738942185" target="_blank" rel="noopener noreferrer" className="btn-gradient-gold px-6 py-3 rounded-lg text-white font-semibold inline-flex items-center gap-2 shadow-lg">
+          <div className="mb-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href="https://wa.me/6285738942185"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gradient-gold inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold text-white shadow-lg"
+            >
               <MessageCircle size={18} /> Chat WhatsApp
             </a>
-            <a href="tel:+6285738942185" className="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-2 transition">
+            <a
+              href="tel:+6285738942185"
+              className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-6 py-3 font-semibold transition hover:bg-white/20"
+            >
               <Phone size={18} /> Telepon Kantor
             </a>
-            <Link href="/kontak" className="px-6 py-3 rounded-lg border border-white/40 hover:bg-white/10 font-semibold inline-flex items-center gap-2 transition">
+            <Link
+              href="/kontak"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10"
+            >
               <Mail size={18} /> Isi Form Inquiry
             </Link>
           </div>
-          <p className="text-xs text-neutral-400 flex items-center justify-center gap-1">
-            <Clock size={12} /> Respons dalam 1x24 jam • 🔒 Dilindungi Attorney-Client Privilege
+          <p className="flex items-center justify-center gap-1 text-xs text-neutral-400">
+            <Clock size={12} /> Respons dalam 1x24 jam • 🔒 Dilindungi
+            Attorney-Client Privilege
           </p>
         </Container>
       </section>

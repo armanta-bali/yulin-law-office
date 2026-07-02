@@ -14,6 +14,7 @@ import {
   HelpCircle,
   Star,
   Users,
+  Baby, Heart, ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -105,6 +106,108 @@ export default function LayananPage() {
         </Container>
       </section>
 
+            {/* 3. SPESIALISASI HUKUM KELUARGA & ADOPSI (PREMIUM SECTION) */}
+      <Section className="bg-neutral-50">
+        <Container>
+          <div className="text-center mb-10">
+            <span className="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-semibold tracking-wider uppercase mb-3">
+              Spesialisasi Unggulan
+            </span>
+            <h2 className="font-serif text-3xl font-bold text-primary">
+              Hukum Keluarga & <span className="gradient-text-gold">Adopsi Anak</span>
+            </h2>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-accent/30 shadow-xl overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-5">
+              
+              {/* Sisi Kiri: Highlight Visual (Dark & Gold) */}
+              <div className="lg:col-span-2 bg-linear-to-br from-primary to-primary-light p-8 lg:p-12 text-white flex flex-col justify-center relative overflow-hidden">
+                {/* Decorative Blob */}
+                <div className="absolute top-0 right-0 w-40 h-40 bg-accent/20 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
+                
+                <div className="relative z-10">
+                  <div className="h-16 w-16 rounded-2xl bg-gradient-gold flex items-center justify-center text-white mb-6 shadow-lg shadow-accent/30">
+                    <Baby size={32} />
+                  </div>
+                  <h3 className="font-serif text-3xl font-bold mb-4 leading-tight">
+                    Pendampingan <br/>
+                    <span className="gradient-text-gold">Adopsi Anak</span>
+                  </h3>
+                  <p className="text-neutral-300 text-sm leading-relaxed mb-8">
+                    Kami memahami bahwa ini bukan sekadar proses administratif, melainkan perjalanan emosional untuk menyatukan keluarga.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 text-sm">
+                      <ShieldCheck className="h-5 w-5 text-accent shrink-0" />
+                      <span>Kepastian Hukum Terjamin</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <Heart className="h-5 w-5 text-accent shrink-0" />
+                      <span>Menjaga Kepentingan Terbaik Anak</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <Shield className="h-5 w-5 text-accent shrink-0" />
+                      <span>Kerahasiaan Klien 100% Terjaga</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sisi Kanan: Detail Konten */}
+              <div className="lg:col-span-3 p-8 lg:p-12">
+                <h4 className="font-serif text-2xl font-bold text-primary mb-4">
+                  Layanan Hukum Pengangkatan Anak
+                </h4>
+                <p className="text-neutral-600 leading-relaxed mb-6">
+                  Yulin Law Office memberikan layanan pendampingan hukum secara menyeluruh dalam proses pengangkatan (adopsi) anak sesuai dengan ketentuan hukum yang berlaku di Indonesia. Kami membantu setiap tahapan agar proses berjalan tertib, memenuhi persyaratan administratif, dan memberikan kepastian hukum bagi seluruh pihak yang terlibat.
+                </p>
+
+                <h5 className="font-semibold text-primary mb-4 flex items-center gap-2">
+                  <span className="h-0.5 w-6 bg-accent"></span>
+                  Cakupan Layanan Kami:
+                </h5>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                  {[
+                    "Konsultasi persyaratan & prosedur adopsi",
+                    "Pendampingan penyusunan dokumen administrasi",
+                    "Pembuatan surat kuasa & dokumen pendukung",
+                    "Pendampingan di Dinas Sosial & instansi terkait",
+                    "Permohonan penetapan adopsi di pengadilan",
+                    "Adopsi antar negara (intercountry adoption)",
+                    "Konsultasi akibat hukum, hak & kewajiban para pihak"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2 text-sm text-neutral-700">
+                      <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Komitmen Box */}
+                <div className="bg-neutral-50 border-l-4 border-accent p-5 rounded-r-lg mb-8">
+                  <h5 className="font-semibold text-primary mb-2 flex items-center gap-2">
+                    <Heart size={16} className="text-accent" /> Komitmen Kami
+                  </h5>
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    Setiap pendampingan dilakukan secara profesional, menjaga kerahasiaan klien, serta mengedepankan kepatuhan terhadap peraturan perundang-undangan demi kepentingan terbaik bagi anak.
+                  </p>
+                </div>
+
+                <Link href="/kontak">
+                  <Button className="btn-gradient-gold text-white px-6 shadow-lg shadow-accent/20 hover:shadow-xl transition-all">
+                    Konsultasi Adopsi Anak <ArrowRight size={16} className="ml-2" />
+                  </Button>
+                </Link>
+              </div>
+
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* 2. Services Grid */}
       <Section>
         <Container>
@@ -148,6 +251,7 @@ export default function LayananPage() {
           </div>
         </Container>
       </Section>
+      
 
       {/* 3. How We Work */}
       <Section variant="muted">
@@ -277,7 +381,7 @@ export default function LayananPage() {
             Tidak Yakin Layanan Mana yang <span className="gradient-text-gold">Tepat?</span>
           </h2>
           <p className="text-neutral-200 mb-8">
-            Tim kami akan membantu mendiagnosis kebutuhan hukum Anda secara gratis & tanpa komitmen.
+            Kami akan membantu mendiagnosis kebutuhan hukum Anda secara gratis & berkomitmen.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/kontak">

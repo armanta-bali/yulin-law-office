@@ -24,8 +24,7 @@ export default function Footer() {
             </h3>
           </div>
           <p className="text-sm leading-relaxed text-neutral-400">
-            Mitra hukum strategis yang mengutamakan integritas, keahlian, dan 
-            solusi proaktif bagi korporasi, UMKM, dan individu.
+            Kantor hukum yang berfokus pada penyelesaian masalah hukum dengan mengedepankan profesionalisme, integritas dan kerahasiaan data klien.
           </p>
           
           {/* Social Media Icons */}
@@ -90,10 +89,8 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-sm">
             {[
-              "Sengketa Bisnis",
-              "Litigasi & Arbitrase",
-              "Hukum Ketenagakerjaan",
-              "Sengketa Properti",
+              "Pengangkatan (Adopsi) Anak",
+              "Hukum Keluarga",
               "Review Kontrak",
             ].map((item) => (
               <li key={item}>
@@ -124,8 +121,8 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="h-4 w-4 text-accent shrink-0" />
-              <a href="mailto:info.yulinlawoffice@gmail.com" className="text-neutral-400 hover:text-accent transition-colors">
-                info.yulinlawoffice@gmail.com
+              <a href="mailto:yulinlawoffice@gmail.com" className="text-neutral-400 hover:text-accent transition-colors">
+                yulinlawoffice@gmail.com
               </a>
             </li>
           </ul>
