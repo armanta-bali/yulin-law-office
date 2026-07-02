@@ -10,13 +10,15 @@ import {
   FileText,
   Landmark,
   ShieldCheck,
-  Award,
-  Users,
   MessageCircle,
   Phone,
   Mail,
   CheckCircle2,
   Clock,
+  Lock,
+  Briefcase,
+  Heart,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -30,28 +32,29 @@ export default function HomePage() {
   // Data Layanan (Bahasa lebih profesional)
   const services = [
     {
+      icon: Heart,
+      title: "Pengangkatan Anak (Adopsi)",
+      desc: "Pendampingan hukum end-to-end untuk proses adopsi, mulai dari verifikasi persyaratan, pengurusan penetapan pengadilan, hingga legalitas dokumen kependudukan anak.",
+      outcome: "Kepastian hukum & legalitas adopsi terjamin.",
+      isFeatured: true,
+    },
+    {
+      icon: Users,
+      title: "Hukum Keluarga",
+      desc: "Penyelesaian perceraian, hak asuh anak, pembagian harta gono-gini, dan perjanjian pra-nikah dengan pendekatan yang empatik.",
+      outcome: "Perlindungan hak keluarga & solusi damai.",
+    },
+    {
       icon: Scale,
-      title: "Sengketa Bisnis & Kontrak",
-      desc: "Penyelesaian wanprestasi, sengketa kontrak, dan negosiasi komersial yang kompleks.",
-      outcome: "Amankan aset & hentikan kerugian finansial.",
-    },
-    {
-      icon: Building2,
-      title: "Litigasi & Pertahanan Hukum",
-      desc: "Representasi agresif dan terukur di pengadilan negeri, arbitrase, dan forum peradilan lainnya.",
-      outcome: "Strategi litigation transparan & berorientasi hasil.",
-    },
-    {
-      icon: FileText,
-      title: "Hukum Ketenagakerjaan",
-      desc: "Audit kepatuhan, penyusunan PKWT/PKWTT, & pendampingan perselisihan hubungan industrial.",
-      outcome: "Kepatuhan UU Cipta Kerja & mitigasi risiko SDM.",
+      title: "Hukum Perdata",
+      desc: "Penyelesaian sengketa kontrak, wanprestasi, perbuatan melawan hukum, dan pemulihan kerugian secara litigasi maupun non-litigasi.",
+      outcome: "Keadilan perdata & kepastian hukum.",
     },
     {
       icon: Landmark,
-      title: "Sengketa Tanah & Properti",
-      desc: "Due diligence sertifikat, sengketa batas warisan, & pengurusan HGB/HGU secara menyeluruh.",
-      outcome: "Kepastian hukum atas aset properti & investasi Anda.",
+      title: "Hukum Pertanahan",
+      desc: "Due diligence sertifikat, sengketa batas tanah, pengurusan HGB/HGU, dan balik nama sertifikat secara menyeluruh.",
+      outcome: "Kepastian hukum atas aset properti Anda.",
     },
   ];
 
@@ -59,23 +62,23 @@ export default function HomePage() {
   const steps = [
     {
       num: "01",
-      title: "Konsultasi & Asesmen",
-      desc: "Diskusi mendalam untuk memetakan fakta, risiko, & tujuan hukum Anda.",
+      title: "Konsultasi Awal",
+      desc: "Mendengarkan dan memahami secara detail permasalahan hukum yang Anda hadapi untuk menentukan langkah hukum yang paling efektif.",
     },
     {
       num: "02",
-      title: "Riset & Strategi",
-      desc: "Analisis yurisprudensi, due diligence, & penyusunan opsi hukum terbaik.",
+      title: "Perencanaan Strategi",
+      desc: "Melakukan riset hukum mendalam dan menyusun langkah-langkah strategis yang paling efektif untuk kasus Anda.",
     },
     {
       num: "03",
-      title: "Eksekusi Hukum",
-      desc: "Implementasi dokumen, negosiasi, atau representasi di forum hukum.",
+      title: "Pelaksanaan & Pendampingan",
+      desc: "Mendampingi Anda dalam setiap proses hukum, mulai dari penyusunan dokumen hingga representasi di pengadilan.",
     },
     {
       num: "04",
-      title: "Monitoring & Evaluasi",
-      desc: "Update progres berkala, penyesuaian strategi, & dokumentasi lengkap.",
+      title: "Evaluasi & Penyelesaian",
+      desc: "Memberikan laporan progres secara rutin dan memastikan perkara diselesaikan dengan hasil yang optimal dan dokumentasi lengkap.",
     },
   ];
 
@@ -92,21 +95,26 @@ export default function HomePage() {
         <Container className="relative z-10 py-16 text-center">
           <h1 className="animate-fade-in-up mb-4 font-serif text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
             Yulin Law Office
-            <span className="gradient-text-gold mt-3 inline-block text-4xl font-bold sm:text-5xl lg:text-6xl">
+            <span className="gradient-text-gold mt-3 ml-2 inline-block text-4xl font-bold sm:text-5xl lg:text-6xl">
               & Partner
             </span>
             <span className="gradient-text-gold mt-3 block text-2xl sm:text-3xl">
-              Advocat & Legal Konsultan
+              Advocate & Legal Consultant
             </span>
           </h1>
           <p
             className="animate-fade-in-up mx-auto mb-8 max-w-2xl text-lg text-neutral-300 sm:text-xl"
             style={{ animationDelay: "0.2s" }}
           >
-            Mitra hukum strategis yang mengutamakan pendekatan proaktif,
-            transparan, dan berorientasi pada penyelesaian nyata. Kami
-            melindungi aset dan kepentingan bisnis Anda dengan integritas
-            tinggi.
+            Saya adalah advokat dan pendiri Yulin Law Office yang berkomitmen
+            memberikan layanan hukum secara profesional, berintegritas, dan
+            berorientasi pada kepentingan terbaik klien. Saya berfokus pada
+            bidang Pengangkatan Anak (Adopsi), Hukum Keluarga, Hukum Perdata,
+            dan Hukum Pertanahan. Saya memberikan pendampingan hukum yang
+            menyeluruh, mulai dari konsultasi, penyusunan dokumen, hingga
+            penyelesaian perkara di pengadilan maupun di luar pengadilan. Setiap
+            penanganan perkara dilakukan dengan mengedepankan kepastian hukum,
+            kerahasiaan, dan solusi yang tepat.
           </p>
           <div
             className="animate-fade-in-up flex flex-col justify-center gap-4 sm:flex-row"
@@ -141,12 +149,11 @@ export default function HomePage() {
         }`}
       >
         <Container>
-          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+          <div className="grid grid-cols-3 gap-8 text-center md:grid-cols-3">
             {[
-              { value: "4+", label: "Tahun Pengalaman" },
+              { value: "3+", label: "Tahun Pengalaman" },
               { value: "20+", label: "Kasus Ditangani" },
               { value: "98%", label: "Tingkat Kepuasan" },
-              { value: "10+", label: "Klien Korporat" },
             ].map((stat, i) => (
               <div key={i} className="space-y-1">
                 <p className="gradient-text-gold font-serif text-3xl font-bold md:text-4xl">
@@ -179,24 +186,27 @@ export default function HomePage() {
             </div>
             <div className="text-center md:text-left">
               <p className="mb-2 text-lg text-neutral-700 italic">
-                &ldquo;Hukum bukan penghalang bisnis, melainkan fondasi
-                pertumbuhan yang aman. Kami hadir untuk menerjemahkan regulasi
-                menjadi strategi yang melindungi hak Anda.&rdquo;
+                &ldquo;Kepastian hukum untuk ketenangan hidup. Kami tidak
+                sekadar menyelesaikan perkara, tetapi merancang perlindungan
+                utuh bagi keluarga, aset, dan masa depan Anda.&rdquo;
               </p>
               <p className="text-primary font-semibold">
                 Komang Yuliantari, S.H.
               </p>
               <p className="text-sm text-neutral-500">
-                Founder & Managing Partner • Anggota PERADI
+                Founder & Managing Partner
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3">
             {[
-              { icon: ShieldCheck, label: "Terdaftar di PERADI & Kemenkumham" },
-              { icon: Award, label: "ISO 27001 Certified (Keamanan Data)" },
-              { icon: Users, label: "Dipercaya 50+ Korporasi & UMKM" },
+              { icon: ShieldCheck, label: "Anggota Resmi PERADI" },
+              { icon: Lock, label: "Kerahasiaan Data Klien Terjamin" },
+              {
+                icon: Briefcase,
+                label: "Spesialis Hukum Keluarga & Pertanahan",
+              },
             ].map((b, i) => (
               <div
                 key={i}
@@ -224,11 +234,11 @@ export default function HomePage() {
         <Container>
           <div className="mb-10 text-center">
             <h2 className="text-primary mb-3 font-serif text-3xl font-bold">
-              Bidang Praktik Kami
+              Layanan Hukum
             </h2>
             <p className="mx-auto max-w-2xl text-neutral-600">
-              Solusi hukum strategis yang disesuaikan dengan kompleksitas
-              masalah nyata yang Anda hadapi.
+              Berikut adalah bidang-bidang hukum yang menjadi fokus
+              pendampingan:
             </p>
           </div>
 
@@ -236,17 +246,48 @@ export default function HomePage() {
             {services.map((s) => (
               <div
                 key={s.title}
-                className="group card-hover-lift flex flex-col rounded-xl border border-neutral-200 bg-white p-6 shadow-sm"
+                className={`group card-hover-lift relative flex flex-col rounded-xl border bg-white p-6 shadow-sm transition-all duration-300 ${
+                  s.isFeatured
+                    ? "border-2 border-amber-400 shadow-lg hover:shadow-xl"
+                    : "border-neutral-200 hover:shadow-md"
+                }`}
               >
-                {/* UBAHAN BESAR: Ikon Emas Elegan (Outline) */}
-                <div className="border-accent text-accent bg-accent/5 mb-4 flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all duration-300">
+                {/* Badge Emas untuk Layanan Unggulan */}
+                {s.isFeatured && (
+                  <div className="bg-accent absolute -top-3 right-4 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md">
+                    ✨ Layanan Unggulan
+                  </div>
+                )}
+
+                {/* Ikon */}
+                <div
+                  className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all duration-300 ${
+                    s.isFeatured
+                      ? "border-amber-400 bg-amber-50 text-amber-600"
+                      : "border-accent bg-accent/5 text-accent"
+                  }`}
+                >
                   <s.icon size={28} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-primary mb-2 text-lg font-semibold">
+
+                {/* Judul */}
+                <h3
+                  className={`mb-2 text-lg font-semibold ${
+                    s.isFeatured ? "text-amber-700" : "text-primary"
+                  }`}
+                >
                   {s.title}
                 </h3>
+
+                {/* Deskripsi */}
                 <p className="mb-4 flex-1 text-sm text-neutral-600">{s.desc}</p>
-                <div className="text-accent flex items-center text-sm font-medium">
+
+                {/* Outcome */}
+                <div
+                  className={`flex items-center text-sm font-medium ${
+                    s.isFeatured ? "text-amber-600" : "text-accent"
+                  }`}
+                >
                   <CheckCircle2 size={16} className="mr-1.5" />
                   {s.outcome}
                 </div>
@@ -266,11 +307,12 @@ export default function HomePage() {
         <Container>
           <div className="mb-10 text-center">
             <h2 className="text-primary mb-3 font-serif text-3xl font-bold">
-              Alur Kerja Transparan
+              Alur Pendampingan Hukum
             </h2>
             <p className="mx-auto max-w-xl text-neutral-600">
-              Pendekatan terstruktur agar Anda selalu tahu progres & biaya hukum
-              di setiap tahap.
+              Langkah-langkah terstruktur yang dirancang agar Anda selalu
+              mendapatkan kejelasan terkait progres perkara dan transparansi
+              biaya di setiap tahap.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -327,12 +369,14 @@ export default function HomePage() {
               href="/kontak"
               className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10"
             >
-              <Mail size={18} /> Isi Form Inquiry
+              <Mail size={18} /> Isi Formulir
             </Link>
           </div>
-          <p className="flex items-center justify-center gap-1 text-xs text-neutral-400">
-            <Clock size={12} /> Respons dalam 1x24 jam • 🔒 Dilindungi
-            Attorney-Client Privilege
+          <p className="flex items-start justify-center gap-1 text-xs text-neutral-400">
+            <Clock size={12} className="mt-0.5 shrink-0" />
+            <span>
+              Respons dalam 1x24 jam • 🔒 Dilindungi Attorney-Client Privilege
+            </span>
           </p>
         </Container>
       </section>
