@@ -93,7 +93,6 @@ export default function Header() {
             aria-label={isOpen ? "Tutup menu" : "Buka menu"}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
-            aria-expanded={isOpen}
           </button>
         </div>
 
