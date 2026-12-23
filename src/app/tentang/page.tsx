@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Tentang Komang Yuliantari, S.H.",
@@ -34,7 +35,9 @@ export default function TentangPage() {
       <Section>
         <Container className="max-w-4xl">
           <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
-            <img
+            <Image
+              width={160}
+              height={160}
               src="/foto-yulin.png"
               alt="Komang Yuliantari, S.H., pendiri Yulin Law Office"
               className="border-accent h-40 w-40 shrink-0 rounded-full border-2 object-cover"

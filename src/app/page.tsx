@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import Image from "next/image";
 import {
   Scale,
   FileText,
@@ -119,7 +120,9 @@ export default function HomePage() {
         <section className="border-y border-neutral-200 bg-neutral-50 py-12">
           <Container>
             <div className="mb-8 flex flex-col items-center gap-6 rounded-xl border border-neutral-200 bg-white p-6 md:flex-row">
-              <img
+              <Image
+                width={80}
+                height={80}
                 src="/foto-yulin.png"
                 alt="Komang Yuliantari, S.H., pendiri Yulin Law Office"
                 className="border-accent h-20 w-20 shrink-0 rounded-full border-2 object-cover"

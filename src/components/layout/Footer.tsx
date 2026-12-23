@@ -1,6 +1,7 @@
 // src/components/layout/Footer.tsx
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -13,15 +14,17 @@ export default function Footer() {
         <div className="md:col-span-1">
           <div className="mb-4 flex items-center gap-2">
             <div className="h-10 w-10 overflow-hidden">
-              <img
+              <Image
                 src="/logo-yulinlawoffice.png"
                 alt="Yulin Law Office Logo"
+                width={40}
+                height={40}
                 className="h-full w-full object-contain"
               />
             </div>
-            <h3 className="font-serif text-xl font-bold text-white">
+            <p className="font-serif text-xl font-bold text-white">
               Yulin <span className="text-accent">Law Office</span>
-            </h3>
+            </p>
           </div>
           <p className="text-sm leading-relaxed text-neutral-400">
             Kantor hukum yang berfokus pada penyelesaian masalah hukum dengan
@@ -65,18 +68,17 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-sm">
             {[
-              { name: "Tentang Kami", href: "/tentang" },
-              { name: "Layanan", href: "/layanan" },
-              { name: "Insight Hukum", href: "/insight" },
-              { name: "Kontak", href: "/kontak" },
+              { name: "Pengangkatan Anak (Adopsi)", href: "/layanan#adopsi" },
+              { name: "Hukum Keluarga", href: "/layanan#keluarga" },
+              { name: "Hukum Perdata", href: "/layanan#perdata" },
+              { name: "Hukum Pertanahan", href: "/layanan#pertanahan" },
             ].map((item) => (
-              <li key={item.name}>
+              <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="hover:text-accent group relative inline-block text-neutral-400 transition-colors"
+                  className="hover:text-accent text-neutral-400 transition-colors"
                 >
                   {item.name}
-                  <span className="bg-accent absolute -bottom-0.5 left-0 h-0.5 w-0 transition-all group-hover:w-full"></span>
                 </Link>
               </li>
             ))}
@@ -87,7 +89,7 @@ export default function Footer() {
         <div>
           <h4 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white">
             <span className="bg-accent h-0.5 w-6"></span>
-            Layanan Unggulan
+            Layanan
           </h4>
           <ul className="space-y-2 text-sm">
             {[

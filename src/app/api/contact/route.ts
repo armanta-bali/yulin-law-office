@@ -9,9 +9,14 @@ const contactSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const parsed = contactSchema.safeParse(
-    await request.json().catch(() => null),
-  );
+  const body = await request.json().catch(() => null);
+
+  // Bot biasanya mengisi kolom tersembunyi ini
+  if (body?.company) {
+    return NextResponse.json({ success: true });
+  }
+
+  const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Validasi gagal" }, { status: 400 });
   }
