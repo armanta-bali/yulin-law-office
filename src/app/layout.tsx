@@ -26,6 +26,9 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "U0tvywkhSAqI0RKnX30SqAtT8tINFw-ClmfkBIwser0",
+  },
   title: { default: title, template: "%s | Yulin Law Office" },
   description,
   alternates: { canonical: "./" },
