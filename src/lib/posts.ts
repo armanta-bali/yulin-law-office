@@ -87,7 +87,7 @@ const posts: Post[] = [
       {
         heading: "Bagaimana dengan adat di Bali?",
         paragraphs: [
-          "Pengangkatan anak menurut adat dikenal di Bali. Upacara adat dan penetapan pengadilan memiliki fungsi berbeda, sehingga sebaiknya dikonsultasikan agar status hukum anak jelas, termasuk untuk administrasi kependudukan dan waris.",
+          "Di Bali, pengangkatan anak dapat dilakukan menurut hukum adat melalui upacara meperas, yang menandai penerimaan anak ke dalam keluarga angkatnya. Namun, prosesnya sebaiknya tidak berhenti pada upacara adat. Orang tua angkat perlu mengajukan permohonan penetapan ke Pengadilan Negeri agar status anak tersebut diakui secara hukum negara, sehingga hak-haknya, termasuk dalam hal pewarisan, memiliki kepastian hukum.",
         ],
       },
     ],
