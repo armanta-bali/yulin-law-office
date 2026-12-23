@@ -1,52 +1,40 @@
-// src/app/api/contact/route.ts
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-// Validasi ulang di server (security best practice)
 const contactSchema = z.object({
-  name: z.string().min(2),
+  name: z.string().min(2).max(100),
   email: z.string().email(),
-  subject: z.string().min(5),
-  message: z.string().min(20),
+  subject: z.string().min(5).max(150),
+  message: z.string().min(20).max(3000),
 });
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const validated = contactSchema.parse(body);
-
-    // 🎯 SIMULASI: Di production, ganti dengan:
-    // 1. Kirim email via Resend/Nodemailer
-    // 2. Simpan ke database/CRM
-    // 3. Kirim notifikasi ke Slack/Telegram tim
-
-    console.log("📩 New Inquiry:", validated);
-
-    // Simulasi delay network
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
-    return NextResponse.json(
-      { success: true, message: "Pesan diterima" },
-      { status: 200 },
-    );
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      // ✅ Perbaikan: gunakan `issues`, bukan `errors`
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Validasi gagal",
-          details: error.issues.map((issue) => ({
-            field: issue.path.join("."),
-            message: issue.message,
-          })),
-        },
-        { status: 400 },
-      );
-    }
-    return NextResponse.json(
-      { success: false, error: "Internal server error" },
-      { status: 500 },
-    );
+  const parsed = contactSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Validasi gagal" }, { status: 400 });
   }
+  const { name, email, subject, message } = parsed.data;
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Website <onboarding@resend.dev>",
+      to: "komangyuliantari.sh@gmail.com",
+      reply_to: email,
+      subject: `[Website] ${subject}`,
+      text: `Nama: ${name}\nEmail: ${email}\n\n${message}`,
+    }),
+  });
+
+  if (!res.ok) {
+    console.error("Resend gagal:", res.status);
+    return NextResponse.json({ error: "Gagal mengirim" }, { status: 502 });
+  }
+  return NextResponse.json({ success: true });
 }

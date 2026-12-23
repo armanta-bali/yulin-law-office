@@ -23,6 +23,7 @@ const services = [
       "Pendampingan di Dinas Sosial dan instansi terkait",
       "Permohonan penetapan di pengadilan",
       "Penjelasan akibat hukum, hak, dan kewajiban",
+      "Pendampingan warga negara asing yang ingin mengadopsi anak di Indonesia",
     ],
   },
   {
