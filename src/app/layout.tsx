@@ -64,7 +64,7 @@ const jsonLd = {
   name: "Yulin Law Office",
   url: siteUrl,
   telephone: "+6285738942185",
-  email: "yulinlawoffice@gmail.com",
+  email: "komangyuliantari.sh@gmail.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Jadi Hill Resident 2, Jl. Yeh Ho, Gang Puskopad 3",
