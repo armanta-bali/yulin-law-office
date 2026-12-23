@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/admin/"],
     },
-    sitemap: "https://www.yulinlawoffice.com/sitemap.xml", // 🔁 Ganti saat deploy
+    sitemap: "https://www.yulinlawoffice.com/sitemap.xml",
   };
 }
