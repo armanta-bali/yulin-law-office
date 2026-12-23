@@ -19,84 +19,56 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const siteUrl = "https://www.yulinlawoffice.com";
+const title = "Pengacara di Tabanan, Bali | Yulin Law Office";
+const description =
+  "Advokat di Tabanan, Bali untuk pengangkatan anak (adopsi), hukum keluarga, perdata, dan pertanahan.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yulinlaw.id"), // 🔁 Ganti nanti saat deploy
-  
-  title: {
-    default: "Yulin Law Office | Konsultan Hukum Profesional",
-    template: "%s | Yulin Law Office",
-  },
-  
-  description:
-    "Mitra hukum terpercaya untuk korporasi, bisnis, dan individu. Pendampingan strategis, transparan, dan berorientasi hasil.",
-  
-  keywords: [
-    "advokat jakarta",
-    "konsultan hukum",
-    "law office indonesia",
-    "pengacara bisnis",
-    "litigasi perdata",
-    "hukum korporasi",
-    "yulin law office",
-  ],
-  
-  authors: [{ name: "Yulin Law Office" }],
-  creator: "Yulin Law Office",
-  publisher: "Yulin Law Office",
-  
-  // ✅ KONFIGURASI FAVICON YANG BENAR
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | Yulin Law Office" },
+  description,
+  alternates: { canonical: "./" },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
-    shortcut: '/favicon.ico',
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: "/apple-touch-icon.png",
   },
-  
-  // ✅ OpenGraph untuk social media
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://yulinlaw.id",
+    url: "./",
     siteName: "Yulin Law Office",
-    title: "Yulin Law Office | Konsultan Hukum Profesional",
-    description:
-      "Mitra hukum terpercaya untuk korporasi, bisnis, dan individu. Pendampingan strategis, transparan, dan berorientasi hasil.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Yulin Law Office - Konsultan Hukum Profesional",
-      },
-    ],
+    title,
+    description,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: title }],
   },
-  
-  // ✅ Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "Yulin Law Office | Konsultan Hukum Profesional",
-    description:
-      "Mitra hukum terpercaya untuk korporasi, bisnis, dan individu.",
+    title,
+    description,
     images: ["/og-image.jpg"],
   },
-  
-  // ✅ Robots
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  
-  // ✅ Manifest untuk PWA
   manifest: "/site.webmanifest",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: "Yulin Law Office",
+  url: siteUrl,
+  telephone: "+6285738942185",
+  email: "yulinlawoffice@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Jadi Hill Resident 2, Jl. Yeh Ho, Gang Puskopad 3",
+    addressLocality: "Kediri, Tabanan",
+    addressRegion: "Bali",
+    addressCountry: "ID",
+  },
 };
 
 export default function RootLayout({
@@ -111,10 +83,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       {/* ❌ HAPUS <head> manual - biarkan Next.js handle sendiri */}
-      <body className="flex flex-col min-h-screen font-sans text-neutral-700 antialiased bg-white">
+      <body className="flex min-h-screen flex-col bg-white font-sans text-neutral-700 antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md focus:shadow-lg"
+          className="focus:bg-primary sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:rounded-md focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
         >
           Lewati ke konten utama
         </a>
@@ -124,6 +96,10 @@ export default function RootLayout({
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );
